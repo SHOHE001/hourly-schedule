@@ -7,7 +7,6 @@ import {
 } from "@/lib/gcal";
 import { todayJst } from "@/lib/date";
 import type { CalendarEvent, CalendarSummary } from "@/lib/types";
-import { DayHeader } from "@/components/DayHeader";
 import { DayView } from "@/components/DayView";
 import { signOutAction } from "@/app/day/actions";
 import { Button } from "@/components/ui/button";
@@ -56,22 +55,13 @@ export default async function DayPage({
           </form>
         </div>
 
-        <DayHeader date={dateParam} calendars={calendars} />
-
-        {fatal && (
-          <div className="rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2 text-sm text-destructive">
-            データ取得に失敗しました: {fatal}
-          </div>
-        )}
-
-        {failures.length > 0 && (
-          <div className="rounded-md border border-yellow-400/40 bg-yellow-50 px-3 py-2 text-sm text-yellow-900">
-            一部カレンダーの読み込みに失敗しました:{" "}
-            {failures.map((f) => f.calendarSummary ?? f.calendarId).join(", ")}
-          </div>
-        )}
-
-        <DayView date={dateParam} events={events} calendars={calendars} />
+        <DayView
+          date={dateParam}
+          events={events}
+          calendars={calendars}
+          fatal={fatal}
+          failures={failures}
+        />
       </div>
     </main>
   );

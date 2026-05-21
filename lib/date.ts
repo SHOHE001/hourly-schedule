@@ -66,14 +66,3 @@ export function utcIsoToJstMinutesOfDay(iso: string, ymd: string): number {
   const t = new Date(iso);
   return Math.round((t.getTime() - startUtc.getTime()) / 60_000);
 }
-
-/** 30 分刻みの "HH:mm" を 0:00..23:30 まで生成 */
-export function halfHourSlots(): string[] {
-  const out: string[] = [];
-  for (let h = 0; h < 24; h++) {
-    for (const m of [0, 30]) {
-      out.push(`${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`);
-    }
-  }
-  return out;
-}

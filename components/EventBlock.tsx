@@ -2,6 +2,7 @@
 
 import type { CalendarEvent } from "@/lib/types";
 import { utcIsoToJstHm, utcIsoToJstMinutesOfDay } from "@/lib/date";
+import { eventDisplayColor } from "@/lib/eventColors";
 import { cn } from "@/lib/utils";
 
 const ROW_PX = 48; // 1 hour
@@ -22,7 +23,7 @@ export function EventBlock({
   const top = startMin * PX_PER_MIN;
   const height = Math.max(20, (endMin - startMin) * PX_PER_MIN);
 
-  const bg = event.calendarColor ?? "#4f46e5";
+  const bg = eventDisplayColor(event.colorId, event.calendarColor);
 
   return (
     <button
